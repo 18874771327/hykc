@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 大模型应用开发工程师训练营课程大纲 V3.2</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* 顶部导航 */
+  nav.top-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; gap: 20px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav.top-nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  nav.top-nav a:hover { background: #eff6ff; }
+
+  /* 封面 */
+  .cover {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #7c3aed 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 24px;
+  }
+  .cover h1 { font-size: 2.2em; margin-bottom: 12px; }
+  .cover .subtitle { font-size: 1.1em; opacity: 0.9; margin-bottom: 20px; }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 14px;
+    margin: 4px;
+  }
+  .cover .philosophy {
+    margin-top: 24px;
+    font-size: 1.05em;
+    opacity: 0.85;
+    line-height: 2;
+  }
+
+  /* 主容器 */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  /* 标题 */
+  h2 {
+    font-size: 1.6em;
+    color: var(--primary-dark);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 8px;
+    margin: 40px 0 20px;
+  }
+  h3 {
+    font-size: 1.25em;
+    color: var(--text);
+    margin: 28px 0 12px;
+  }
+  h4 {
+    font-size: 1.1em;
+    color: var(--primary);
+    margin: 20px 0 8px;
+  }
+
+  /* 引用块 */
+  blockquote {
+    border-left: 4px solid var(--primary);
+    background: #eff6ff;
+    padding: 12px 20px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    color: #1e40af;
+  }
+
+  /* 表格 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  thead { background: #1e293b; color: white; }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th { font-weight: 600; font-size: 13px; }
+  tbody tr:hover { background: #f1f5f9; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* 代码块 */
+  pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+  }
+
+  /* 分隔线 */
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* 强调 */
+  strong { color: var(--primary-dark); }
+
+  /* 阶段标识 */
+  .stage-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .stage-1 { background: #dbeafe; color: #1e40af; }
+  .stage-2 { background: #dcfce7; color: #166534; }
+  .stage-3 { background: #fef3c7; color: #92400e; }
+
+  /* 打印 */
+  @media print {
+    nav.top-nav { display: none; }
+    .cover { padding: 30px 24px; }
+    body { font-size: 12px; }
+    table { font-size: 11px; }
+  }
+
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .cover h1 { font-size: 1.5em; }
+    .container { padding: 16px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="#cover">封面</a>
+  <a href="#overview">课程概述</a>
+  <a href="#roadmap">学习路径</a>
+  <a href="#stage1">阶段一：全栈</a>
+  <a href="#stage2">阶段二：Agent</a>
+  <a href="#stage3">阶段三：产品化</a>
+  <a href="#hours">课时分配</a>
+  <a href="#compare">版本对比</a>
+  <a href="#jd">JD对照</a>
+</nav>
+<div class="cover" id="cover">
+  <h1>AI 大模型应用开发工程师训练营</h1>
+  <div class="subtitle">课程大纲 V3.2 · 17 周线下面授</div>
+  <div>
+    <span class="badge">Python FastAPI 全栈</span>
+    <span class="badge">法律行业 Agent 实战</span>
+    <span class="badge">AI 产品商业化</span>
+  </div>
+  <div class="philosophy">
+    先会做东西 → 再用 AI 帮人提效 → 最后做能赚钱的产品
+  </div>
+</div>
+<div class="container">
+<blockquote>**课程定位**：面向计算机及相关专业应届生，培养"先会做东西 → 再用AI帮人提效 → 最后做能赚钱的AI产品"的全栈 AI 应用开发工程师<br>**学习周期**：17 周（线下面授）<br>**适用人群**：计算机相关专业毕业生，有少量其他专业学员<br>**核心目标**：全栈开发 → 行业AI Agent实战（法律合同审核）→ AI产品商业化（企业整合+激励广告变现），产出两个完整产品</blockquote>
+<p>></p>
+<blockquote>**版本说明**：v3.2（17周精简版）—— 阶段三从3周压缩至2周，就业冲刺内容并入Week 17；AI辅助编程工具统一为 Claude Code</blockquote>
+<hr>
+<h2 id="一、课程概述">一、课程概述</h2>
+<h3>1.1 教学理念</h3>
+<p><strong>三段式产品驱动，以落地赚钱为目标：</strong></p>
+<li><strong>阶段一（先会做东西）</strong>：不讲智能体，纯传统编程。AI辅助编程（Claude Code）是默认工作方式，不是独立课程。</li>
+<li><strong>阶段二（再用AI帮人提效）</strong>：以法律行业为切入点，从零搭建合同审核Agent → 知识库 → 自动出报告。技术栈对标2026年：原生Function Calling + MCP协议 + 推理模型 + 微调常识。</li>
+<li><strong>阶段三（做能赚钱的产品）</strong>：将AI能力整合到企业系统（智能客服），包装成微信小程序，接入激励广告变现。</li>
+<table>
+<thead><tr><th>阶段</th><th>周次</th><th>核心</th><th>贯穿项目</th></tr></thead>
+<tbody>
+<tr><td>阶段一</td><td>Week 1-8</td><td>传统全栈 + AI辅助编程</td><td>**人社备考题库全栈应用**</td></tr>
+<tr><td>阶段二</td><td>Week 9-15</td><td>行业Agent实战 + 现代AI技术栈</td><td>**法律合同审核Agent + 报告系统**</td></tr>
+<tr><td>阶段三</td><td>Week 16-17</td><td>企业整合 + 广告变现 + 就业</td><td>**智能客服小程序（含激励广告）**</td></tr>
+</tbody></table>
+<h3>1.2 培养目标</h3>
+<table>
+<thead><tr><th>能力维度</th><th>目标描述</th><th>阶段</th></tr></thead>
+<tbody>
+<tr><td>**全栈开发**</td><td>Vue+小程序前端 + Python FastAPI后端 + MySQL+Redis + Docker部署</td><td>一</td></tr>
+<tr><td>**AI辅助编程**</td><td>用AI Coding Agent（Claude Code）完成全栈项目</td><td>一</td></tr>
+<tr><td>**行业Agent设计**</td><td>从行业痛点出发，设计知识库+Agent+报告生成的完整方案</td><td>二</td></tr>
+<tr><td>**现代AI技术栈**</td><td>原生Function Calling、MCP协议、推理模型（o1/R1类）、RAG</td><td>二</td></tr>
+<tr><td>**微调入门**</td><td>大模型微调概念、场景判断、LLaMA-Factory实操</td><td>二</td></tr>
+<tr><td>**企业系统整合**</td><td>将AI Agent嵌入企业现有系统（客服/工单/知识库）</td><td>三</td></tr>
+<tr><td>**产品商业化**</td><td>微信小程序+激励广告变现+用户增长基础</td><td>三</td></tr>
+<tr><td>**就业准备**</td><td>两个完整产品作品集 + 简历 + 模拟面试</td><td>三</td></tr>
+</tbody></table>
+<h3>1.3 目标就业岗位</h3>
+<li>AI 应用开发工程师</li>
+<li>全栈开发工程师（Vue + Python）</li>
+<li>大模型应用工程师 / Agent 开发工程师</li>
+<li>AI 产品工程师（新增）</li>
+<li>企业AI解决方案工程师（新增）</li>
+<hr>
+<h2 id="二、学习路径总览">二、学习路径总览</h2>
+<pre><code>┌──────────────────────────────────────────────────────────────────────────┐
+│              AI 全栈工程师 · 17 周三段式产品化学习地图                       │
+├───────────┬──────────────────────────────────────────────────────────────┤
+│ 第1-8周   │【阶段一：传统全栈】先会做东西                                    │
+│           │  Vue + FastAPI + 小程序 + Docker + AI辅助编程               │
+│           │  产出：人社备考题库全栈应用上线                                   │
+├───────────┼──────────────────────────────────────────────────────────────┤
+│ 第9-15周  │【阶段二：行业AI Agent实战】用AI帮人提效                            │
+│           │  法律合同审核Agent + 知识库 + 报告 + MCP + 推理模型 + 微调         │
+│           │  产出：合同审核Agent系统 + 微调Demo                              │
+├───────────┼──────────────────────────────────────────────────────────────┤
+│ 第16-17周 │【阶段三：AI产品商业化】做能赚钱的产品                               │
+│           │  企业系统整合 + 智能客服小程序 + 激励广告变现 + 就业冲刺             │
+│           │  产出：智能客服小程序（含广告）+ 完整作品集                          │
+└───────────┴──────────────────────────────────────────────────────────────┘</code></pre>
+<hr>
+<h2 id="三、17-周详细教学计划">三、17 周详细教学计划</h2>
+<hr>
+<h3 id="stage1"><span class="stage-badge stage-1">阶段一</span>📘 阶段一：传统全栈（第 1-8 周）</h3>
+<blockquote>**阶段目标**：不讲智能体，纯传统编程。AI辅助编程是默认工作方式。产出人社备考题库全栈应用。</blockquote>
+<hr>
+<h3>Week 1：Python 基础速成</h3>
+<blockquote>**目标**：面向后端开发，快速建立 Python 编程能力。够用即可，不追求精通。</blockquote>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>Python 环境与基础语法</td><td>安装配置；变量/数据类型/运算符；条件判断/循环；函数定义</td><td>Python 基础代码</td></tr>
+<tr><td>Day 2</td><td>数据结构与文件操作</td><td>列表/字典/元组/集合；JSON 解析；文件读写；异常处理</td><td>数据处理脚本</td></tr>
+<tr><td>Day 3</td><td>面向对象基础</td><td>类与对象；继承；魔术方法；类型注解（Type Hints）</td><td>OOP 练习代码</td></tr>
+<tr><td>Day 4</td><td>常用库入门</td><td>requests（HTTP请求）；pydantic（数据校验）；python-dotenv（环境变量）</td><td>API 调用脚本</td></tr>
+<tr><td>Day 5</td><td>综合实训 + AI辅助</td><td>用 AI 辅助完成一个小工具（如题库数据清洗脚本）；需求→提示词→生成→调试</td><td>Python 小工具</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 2：需求分析 + Vue前端基础 + 数据库设计</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>业务需求与项目全景</td><td>题库管理/刷题/错题本/答题记录；三大阶段路线图；Claude Code配置</td><td>项目需求文档</td></tr>
+<tr><td>Day 2</td><td>数据库设计</td><td>MySQL表设计：题目/选项/分类/用户/答题记录表；ER图；索引</td><td>SQL脚本</td></tr>
+<tr><td>Day 3</td><td>Vue 基础（一）</td><td>Vue3项目搭建、组件系统、数据绑定、事件处理</td><td>Vue入门代码</td></tr>
+<tr><td>Day 4</td><td>Vue 基础（二）</td><td>Vue Router、Axios、Element Plus组件库</td><td>前端脚手架</td></tr>
+<tr><td>Day 5</td><td>AI辅助编程实战</td><td>用Claude Code生成Vue页面；需求→提示词→代码→调试工作流</td><td>题库管理页面初版</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 3：Vue 前端开发实战 + API 接口规范</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>题库管理页面</td><td>题目列表、分类筛选、搜索、分页</td><td>题库管理页面</td></tr>
+<tr><td>Day 2</td><td>刷题交互页面</td><td>选择题/判断题UI；答题反馈；进度条；计时器</td><td>刷题页面</td></tr>
+<tr><td>Day 3</td><td>错题本 + 答题记录</td><td>错题列表、重新作答、答题历史、数据统计</td><td>错题本页面</td></tr>
+<tr><td>Day 4</td><td>API接口规范设计</td><td>RESTful设计；题库/用户/答题接口规范；Apifox使用</td><td>接口规范文档</td></tr>
+<tr><td>Day 5</td><td>Mock数据 + 前端联调</td><td>JSON Server Mock后端；AI辅助生成Mock数据</td><td>前后端接口对齐</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 4：Python FastAPI 后端开发（上）</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>FastAPI 项目初始化</td><td>项目结构、pip + venv 配置、uvicorn 启动验证</td><td>FastAPI 脚手架</td></tr>
+<tr><td>Day 2</td><td>数据库连接 + ORM 映射</td><td>SQLAlchemy 配置；模型类与表映射；Alembic 迁移</td><td>数据层搭建</td></tr>
+<tr><td>Day 3</td><td>题库 CRUD API</td><td>Pydantic Schema 定义；增删改查；分类查询；分页；参数校验</td><td>题库 API</td></tr>
+<tr><td>Day 4</td><td>用户 + 答题记录 API</td><td>注册/登录（JWT）；答题记录存储；错题标记</td><td>用户+记录 API</td></tr>
+<tr><td>Day 5</td><td>统一返回格式 + 异常处理</td><td>自定义 Response 模型；全局异常处理器；AI 辅助生成 CRUD</td><td>规范化后端</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 5：FastAPI 后端（下）+ Redis + 联调</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>Redis 入门</td><td>数据类型；redis-py 客户端；连接配置</td><td>Redis 基础</td></tr>
+<tr><td>Day 2</td><td>缓存实战</td><td>热门题库缓存；会话缓存；预热/过期策略</td><td>缓存层代码</td></tr>
+<tr><td>Day 3</td><td>前后端联调</td><td>Vue 对接 FastAPI API；CORS 跨域配置；数据流打通</td><td>联调成功</td></tr>
+<tr><td>Day 4</td><td>联调调试 + Bug 修复</td><td>常见问题排查；AI 辅助 Debug</td><td>Bug 修复记录</td></tr>
+<tr><td>Day 5</td><td>代码 Review</td><td>AI 代码 Review；对比手写 vs AI 生成</td><td>Review 报告</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 6：微信小程序开发</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>小程序基础</td><td>注册/配置；WXML/WXSS/JS；组件系统</td><td>入门项目</td></tr>
+<tr><td>Day 2</td><td>题库列表 + 分类</td><td>题库页面；分类筛选；题目详情</td><td>题库页面</td></tr>
+<tr><td>Day 3</td><td>刷题交互</td><td>选择/判断题型；答题反馈动画</td><td>刷题页面</td></tr>
+<tr><td>Day 4</td><td>API调用</td><td>wx.request调FastAPI；登录态；数据缓存</td><td>前后端联通</td></tr>
+<tr><td>Day 5</td><td>AI辅助小程序</td><td>AI生成布局；AI辅助调试；UI优化</td><td>小程序MVP</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 7：Docker 容器化 + 全栈部署</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>Docker 基础</td><td>镜像/容器概念；Dockerfile；常用命令</td><td>Docker入门</td></tr>
+<tr><td>Day 2</td><td>FastAPI Docker化</td><td>Dockerfile 编写；镜像构建；环境变量；端口映射</td><td>后端容器化</td></tr>
+<tr><td>Day 3</td><td>MySQL+Redis Docker化</td><td>数据卷；容器网络；docker-compose</td><td>容器编排</td></tr>
+<tr><td>Day 4</td><td>全栈部署上线</td><td>Vue/小程序打包；Nginx；HTTPS；云服务器</td><td>线上可访问</td></tr>
+<tr><td>Day 5</td><td>部署验收 + 总结</td><td>全功能测试；性能检查；阶段复盘</td><td>验收报告</td></tr>
+</tbody></table>
+<hr>
+<h3 id="stage1"><span class="stage-badge stage-1">阶段一</span>Week 8：项目交付 + 阶段一总结</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>项目复盘</td><td>从0到1全过程；技术决策；踩坑经验</td><td>复盘文档</td></tr>
+<tr><td>Day 2</td><td>AI辅助编程总结</td><td>需求→提示词→生成→调试→上线完整链路</td><td>工作流笔记</td></tr>
+<tr><td>Day 3</td><td>功能补全 + Bug修复</td><td>查漏补缺；边缘场景；UX打磨</td><td>功能完善</td></tr>
+<tr><td>Day 4</td><td>**阶段一项目交付**</td><td>功能验收；部署确认；演示答辩</td><td>**题库全栈应用上线** ⭐</td></tr>
+<tr><td>Day 5</td><td>总结 + AI概念预热</td><td>成果展示；什么是Agent、大模型能做什么</td><td>阶段一结业</td></tr>
+</tbody></table>
+<p><strong>阶段一产出物</strong>：Vue 管理后台 + 微信小程序 + FastAPI API + MySQL/Redis + Docker 部署 + AI 辅助编程笔记</p>
+<hr>
+<h3 id="stage2"><span class="stage-badge stage-2">阶段二</span>📗 阶段二：行业AI Agent实战（第 9-15 周）</h3>
+<blockquote>**阶段目标**：以法律行业为切入点，从零搭建合同审核Agent。技术栈对标2026年：原生API + MCP + 推理模型。新增微调扫盲。</blockquote>
+<hr>
+<h3>Week 9：法律行业Agent实战（上）—— 合同审核</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>行业痛点分析</td><td>法律行业工作流；合同审核痛点（条款遗漏/法规变化/效率低）；AI能帮什么</td><td>行业分析文档</td></tr>
+<tr><td>Day 2</td><td>Agent设计方法论</td><td>从痛点到方案：输入→处理→输出；Prompt设计；结构化输出（JSON Schema）</td><td>Agent设计方案</td></tr>
+<tr><td>Day 3</td><td>合同审核Agent（一）</td><td>Python环境；LLM API调用（通义千问/DeepSeek）；合同文本解析；关键条款提取</td><td>条款提取模块</td></tr>
+<tr><td>Day 4</td><td>合同审核Agent（二）</td><td>风险条款识别（责任/违约金/知识产权/保密）；法规库检索；审核结论生成</td><td>Agent V1</td></tr>
+<tr><td>Day 5</td><td>**实训**：审核报告生成</td><td>审核结果→结构化报告（风险等级/问题条款/修改建议/法规依据）；Markdown/PDF输出</td><td>**报告系统** ⭐</td></tr>
+</tbody></table>
+<p><strong>核心理念</strong>：不教"Agent框架"，直接从业务问题出发，用原生API调用+Prompt工程解决问题。</p>
+<hr>
+<h3>Week 10：法律行业Agent实战（下）—— 知识库 + 报告</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>法律知识库搭建</td><td>法规/判例/合同模板收集；文档分块；Embedding；向量存储</td><td>法律知识库</td></tr>
+<tr><td>Day 2</td><td>RAG 检索增强</td><td>混合检索（关键词+向量）；重排序；引用溯源</td><td>RAG检索模块</td></tr>
+<tr><td>Day 3</td><td>报告系统完善</td><td>模板设计；多格式输出（MD/PDF/Word）；风险雷达图</td><td>完整报告系统</td></tr>
+<tr><td>Day 4</td><td>**实训**：端到端审核</td><td>上传合同→提取→识别→检索→报告→人工复核</td><td>**完整审核Agent** ⭐</td></tr>
+<tr><td>Day 5</td><td>行业Agent方法论总结</td><td>从法律抽象通用方法：行业分析→痛点→Agent设计→知识库→报告</td><td>方法论文档</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 11：现代Agent技术栈 —— 原生API + MCP + 推理模型</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>原生Function Calling</td><td>不用框架直接调API；Tool定义最佳实践；与LangChain对比</td><td>原生Tool Calling工具类</td></tr>
+<tr><td>Day 2</td><td>MCP协议入门</td><td>Model Context Protocol概念；Server/Client架构；Resources/Tools/Prompts</td><td>MCP概念笔记</td></tr>
+<tr><td>Day 3</td><td>MCP实战</td><td>搭建MCP Server（文件系统/数据库/API）；与Agent集成</td><td>MCP Server项目</td></tr>
+<tr><td>Day 4</td><td>推理模型使用范式</td><td>o1/o3/DeepSeek-R1思考链模式；何时用推理模型；提示词差异</td><td>推理模型实战笔记</td></tr>
+<tr><td>Day 5</td><td>**实训**：MCP+推理模型重构</td><td>合同审核Agent升级：MCP连接法规库+推理模型深度分析</td><td>**Agent V2** ⭐</td></tr>
+</tbody></table>
+<p><strong>核心理念</strong>：MCP是2025-2026年最重要的Agent基础设施协议。推理模型使用方式与传统模型完全不同。</p>
+<hr>
+<h3>Week 12：RAG深度 + Agent评估与可观测性</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>RAG深度优化</td><td>语义分块；重排序（Cohere Rerank）；HyDE假设文档嵌入</td><td>RAG优化报告</td></tr>
+<tr><td>Day 2</td><td>多模态RAG</td><td>OCR合同扫描件；表格解析；多模态检索</td><td>多模态RAG模块</td></tr>
+<tr><td>Day 3</td><td>Agent评估体系</td><td>评估维度（准确性/完整性/安全性/效率）；LLM-as-Judge</td><td>评估框架</td></tr>
+<tr><td>Day 4</td><td>Agent可观测性</td><td>LangFuse/自建监控；Token追踪；延迟分析；错误率</td><td>可观测性看板</td></tr>
+<tr><td>Day 5</td><td>**实训**：Agent优化迭代</td><td>基于评估结果优化；A/B测试；效果对比</td><td>**优化报告** ⭐</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 13：多Agent协作 + 工作流编排</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>多Agent协作模式</td><td>Pipeline/并行/辩论/分层协作（Supervisor-Worker）</td><td>模式笔记</td></tr>
+<tr><td>Day 2</td><td>工作流编排实战</td><td>初审→条款分析→法规检索→报告生成→人工复核</td><td>多Agent工作流</td></tr>
+<tr><td>Day 3</td><td>Human-in-the-Loop</td><td>人工审核节点；审批流程；置信度阈值与人工介入</td><td>HITL模块</td></tr>
+<tr><td>Day 4</td><td>**实训**：多Agent审核系统</td><td>完整多Agent协作；工作流可视化；人工复核界面</td><td>**多Agent系统** ⭐</td></tr>
+<tr><td>Day 5</td><td>Agent架构设计总结</td><td>单Agent vs 多Agent vs 工作流；选型决策树</td><td>架构设计指南</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 14：Agent产品化 —— API服务 + 前端界面</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>Agent API封装</td><td>FastAPI封装；SSE流式输出；认证鉴权；速率限制</td><td>Agent API服务</td></tr>
+<tr><td>Day 2</td><td>Vue管理界面</td><td>合同上传；审核结果展示；报告预览/下载；历史记录</td><td>管理后台</td></tr>
+<tr><td>Day 3</td><td>小程序端</td><td>合同拍照上传（OCR）；审核结果推送；报告分享</td><td>小程序Agent端</td></tr>
+<tr><td>Day 4</td><td>部署上线</td><td>Docker容器化；Nginx反向代理；HTTPS</td><td>Agent服务上线</td></tr>
+<tr><td>Day 5</td><td>**阶段二中期成果展**</td><td>合同审核Agent完整演示；技术方案讲解</td><td>**中期汇报** ⭐</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 15：大模型微调扫盲 + 行业方案设计</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>**认知篇**：微调是什么</td><td>预训练vs微调vs提示工程vs RAG；全量微调vs LoRA/QLoRA；RLHF/DPO/GRPO概念</td><td>概念对比表</td></tr>
+<tr><td>Day 2</td><td>**决策篇**：什么时候微调</td><td>微调vs RAG决策矩阵；典型案例；兼用策略；成本估算</td><td>场景决策指南</td></tr>
+<tr><td>Day 3</td><td>**实操篇**：LLaMA-Factory</td><td>环境搭建；法律合同指令数据准备；LoRA配置；训练监控</td><td>环境就绪</td></tr>
+<tr><td>Day 4</td><td>**实训**：微调法律模型</td><td>微调7B模型；对比前后效果；vLLM/Ollama部署</td><td>微调Demo</td></tr>
+<tr><td>Day 5</td><td>**行业方案设计**</td><td>分组：选一个行业（医疗/金融/教育/电商），设计AI Agent方案</td><td>**行业方案文档** ⭐</td></tr>
+</tbody></table>
+<p><strong>核心理念</strong>：扫盲课不是算法课。让学生知道微调的门槛、成本和适用场景，能判断"该用RAG还是微调"就够了。</p>
+<p><strong>阶段二产出物</strong>：合同审核Agent V1/V2 + 多Agent系统 + 法律知识库 + 报告系统 + API服务 + 管理后台 + 微调Demo + 行业方案文档</p>
+<hr>
+<h3 id="stage3"><span class="stage-badge stage-3">阶段三</span>📕 阶段三：AI产品商业化（第 16-17 周）</h3>
+<blockquote>**阶段目标**：将AI能力整合到企业系统，包装成微信小程序，接入激励广告变现。从"做项目"升级到"做产品+赚钱"。</blockquote>
+<hr>
+<h3>Week 16：企业系统整合 —— 智能客服一体化</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>企业系统分析</td><td>典型架构（CRM/工单/知识库/客服）；AI整合切入点</td><td>系统分析文档</td></tr>
+<tr><td>Day 2</td><td>智能客服Agent设计</td><td>意图识别；多轮对话；知识库检索；工单创建；人工转接策略</td><td>Agent方案</td></tr>
+<tr><td>Day 3</td><td>智能客服Agent开发</td><td>基于阶段二能力搭建；FAQ知识库；上下文管理</td><td>智能客服Agent</td></tr>
+<tr><td>Day 4</td><td>企业系统对接</td><td>工单API对接；CRM打通；知识库同步；Webhook</td><td>系统对接完成</td></tr>
+<tr><td>Day 5</td><td>**实训**：全链路</td><td>咨询→应答→检索→工单→人工接管</td><td>**智能客服系统** ⭐</td></tr>
+</tbody></table>
+<hr>
+<h3>Week 17：小程序产品化 + 激励广告变现 + 就业冲刺</h3>
+<table>
+<thead><tr><th>天数</th><th>主题</th><th>内容</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>产品化思维 + 小程序开发</td><td>从项目到产品；用户画像；智能客服界面；对话交互；历史记录</td><td>小程序MVP</td></tr>
+<tr><td>Day 2</td><td>免费额度 + 激励广告接入</td><td>免费额度机制（3次/天）；微信激励视频广告SDK；看广告解锁（+3次）；收益看板</td><td>**广告变现系统** ⭐</td></tr>
+<tr><td>Day 3</td><td>产品上线 + 数据埋点</td><td>小程序审核；用户行为埋点；广告收益追踪；反馈收集</td><td>产品上线</td></tr>
+<tr><td>Day 4</td><td>作品集 + 简历 + 模拟面试</td><td>两个产品整理；GitHub规范；STAR法则简历；分组模拟面试（技术+项目+产品面）</td><td>**完整作品集** ⭐</td></tr>
+<tr><td>Day 5</td><td>**结业答辩 + 就业辅导**</td><td>两个产品路演；评委点评；内推资源；未来学习路线；结业证书</td><td>结业证书</td></tr>
+</tbody></table>
+<p><strong>激励广告变现模式</strong>：</p>
+<pre><code>用户使用流程：
+  打开小程序 → 免费3次AI咨询/天
+       ↓ 次数用完
+  弹窗"看15秒广告，再获得3次"
+       ↓ 用户选择看广告
+  播放激励视频 → 奖励3次
+       ↓ 也可选择
+  付费去广告 ¥9.9/月无限次</code></pre>
+<p><strong>阶段三产出物</strong>：智能客服Agent + 企业系统对接 + 智能客服小程序（含激励广告）+ 两个产品作品集 + 简历 + 结业证书</p>
+<hr>
+<h2 id="五、课时分配">五、课时分配</h2>
+<table>
+<thead><tr><th>阶段</th><th>周次</th><th>周数</th><th>约课时</th><th>实操占比</th></tr></thead>
+<tbody>
+<tr><td>阶段一：全栈</td><td>Week 1-8</td><td>8 周</td><td>~270 课时</td><td>≥ 60%</td></tr>
+<tr><td>阶段二：行业Agent</td><td>Week 9-15</td><td>7 周</td><td>~240 课时</td><td>≥ 60%</td></tr>
+<tr><td>阶段三：产品化</td><td>Week 16-17</td><td>2 周</td><td>~70 课时</td><td>≥ 50%</td></tr>
+<tr><td>**合计**</td><td>**Week 1-17**</td><td>**17 周**</td><td>**~580 课时**</td><td>**≥ 60%**</td></tr>
+</tbody></table>
+<hr>
+<h2 id="六、与-V2-版本对比">六、与 V2 版本对比</h2>
+<table>
+<thead><tr><th>维度</th><th>V2</th><th>V3</th></tr></thead>
+<tbody>
+<tr><td>**阶段二核心**</td><td>Coze/Dify 低代码 + LangChain</td><td>**法律行业 Agent 实战**（原生 API+MCP+推理模型）</td></tr>
+<tr><td>**AI技术栈**</td><td>LangChain + LangGraph（2024范式）</td><td>**原生API + MCP + 推理模型**（2026范式）</td></tr>
+<tr><td>**低代码平台**</td><td>Coze/Dify 占2周</td><td>**去掉**，直接从代码级开始</td></tr>
+<tr><td>**AI辅助编程**</td><td>Vibe Coding方法论（独立教）</td><td>**默认工作方式**（Claude Code，不单独教）</td></tr>
+<tr><td>**微调课程**</td><td>LLaMA-Factory扫盲</td><td>保留 + 新增RLHF/DPO/GRPO概念</td></tr>
+<tr><td>**阶段三核心**</td><td>智能体嵌入题库小程序</td><td>**企业系统整合 + 激励广告变现**（做能赚钱的产品）</td></tr>
+<tr><td>**产出物**</td><td>1个产品（题库+AI）</td><td>**2个产品**（题库 + 智能客服含广告）</td></tr>
+<tr><td>**就业岗位**</td><td>AI应用开发/全栈</td><td>新增 **AI产品工程师/企业AI解决方案**</td></tr>
+</tbody></table>
+<hr>
+<h2 id="七、附录：企业-JD-技能对照表">七、附录：企业 JD 技能对照表</h2>
+<table>
+<thead><tr><th>企业 JD 技能要求</th><th>课程对应章节</th><th>掌握程度</th></tr></thead>
+<tbody>
+<tr><td>Python 基础</td><td>Week 1</td><td>✅ 掌握（够用级）</td></tr>
+<tr><td>Vue3 前端开发</td><td>Week 2-3</td><td>✅ 掌握（够用级）</td></tr>
+<tr><td>微信小程序开发</td><td>Week 6, 17</td><td>✅ 掌握</td></tr>
+<tr><td>Python FastAPI</td><td>Week 4-5</td><td>✅ 掌握（够用级）</td></tr>
+<tr><td>MySQL + Redis</td><td>Week 2-5</td><td>✅ 掌握</td></tr>
+<tr><td>Docker 部署</td><td>Week 7</td><td>✅ 掌握</td></tr>
+<tr><td>LLM API调用（原生）</td><td>Week 9-11</td><td>✅ 掌握</td></tr>
+<tr><td>MCP协议</td><td>Week 11</td><td>✅ 掌握</td></tr>
+<tr><td>推理模型使用</td><td>Week 11</td><td>✅ 掌握</td></tr>
+<tr><td>RAG 知识库</td><td>Week 10, 12</td><td>✅ 掌握</td></tr>
+<tr><td>多Agent协作</td><td>Week 13</td><td>✅ 掌握</td></tr>
+<tr><td>Agent评估与可观测性</td><td>Week 12</td><td>✅ 掌握</td></tr>
+<tr><td>大模型微调</td><td>Week 15</td><td>✅ 扫盲/常识</td></tr>
+<tr><td>企业系统整合</td><td>Week 16</td><td>✅ 独立完成</td></tr>
+<tr><td>产品商业化（广告）</td><td>Week 17</td><td>✅ 独立完成</td></tr>
+<tr><td>AI辅助编程（Claude Code）</td><td>Week 1-8（贯穿）</td><td>✅ 熟练运用</td></tr>
+</tbody></table>
+<hr>
+<h2 id="八、修改记录">八、修改记录</h2>
+<table>
+<thead><tr><th>版本</th><th>日期</th><th>修改内容</th></tr></thead>
+<tbody>
+<tr><td>v1.0</td><td>2026-04-18</td><td>初始版本（12周，AI为主）</td></tr>
+<tr><td>v1.1</td><td>2026-04-18</td><td>新增 Dify/Coze 低代码平台</td></tr>
+<tr><td>v2.0</td><td>2026-06-01</td><td>三段式重构；新增微调扫盲；贯穿项目"人社备考题库"</td></tr>
+<tr><td>**v3.0**</td><td>**2026-07-07**</td><td>**产品化重构：阶段二改为法律行业Agent实战（原生API+MCP+推理模型）；阶段三新增企业整合+激励广告变现；去掉Coze/Dify/LangChain；Vibe Coding降级为默认工作方式**</td></tr>
+<tr><td>**v3.1**</td><td>**2026-07-07**</td><td>**FastAPI重构：后端技术栈从Java SpringBoot全面迁移至Python FastAPI；阶段一新增Python基础周（Week 1）；总周期17→18周**</td></tr>
+<tr><td>**v3.2**</td><td>**2026-07-07**</td><td>**17周精简版：阶段三从3周压缩至2周，就业冲刺并入Week 17；AI辅助编程工具统一为Claude Code**</td></tr>
+</tbody></table>
+<hr>
+<blockquote>**课程版本**：v3.2（17周精简版）  <br>**更新日期**：2026-07-07  <br>**适用对象**：计算机及相关专业应届生  <br>**核心理念**：先会做东西 → 再用AI帮人提效 → 最后做能赚钱的产品</blockquote>
+</div>
+
+</div>
+</body>
+</html>
